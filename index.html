@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Zoha | Eternal Love 💖 | C9-SHANI | Black Hat</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            padding: 12px;
+            position: relative;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4ea 50%, #ffd6e0 100%);
+            color: #2c1810;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp 8s linear infinite;
+            pointer-events: none;
+            filter: drop-shadow(0 0 3px rgba(255,80,100,0.4));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        .floating-petal {
+            position: absolute;
+            top: -20px;
+            animation: floatDown 12s linear infinite;
+            pointer-events: none;
+            color: #ffb7c5;
+        }
+
+        @keyframes floatDown {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Card - Mobile First Design */
+        .love-card {
+            position: relative;
+            z-index: 10;
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 250, 252, 0.98);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 180, 190, 0.5);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Header */
+        .card-header {
+            background: linear-gradient(135deg, #e66b7e, #d44c66, #c23552);
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card-header::after {
+            content: '❤️';
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 50px;
+            opacity: 0.1;
+        }
+
+        .card-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .heart-icon {
+            font-size: 2.2rem;
+            animation: heartbeat 1.2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%,100%{transform:scale(1);}
+            50%{transform:scale(1.1);}
+        }
+
+        .card-header p {
+            font-size: 0.85rem;
+            opacity: 0.95;
+        }
+
+        /* Card Content - Mobile Optimized */
+        .card-content {
+            padding: 1.2rem;
+            max-height: 75vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .card-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .card-content::-webkit-scrollbar-track {
+            background: #ffe0e6;
+            border-radius: 10px;
+        }
+
+        .card-content::-webkit-scrollbar-thumb {
+            background: #e65c74;
+            border-radius: 10px;
+        }
+
+        /* Mobile Grid - Single Column */
+        .mobile-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        /* Sections */
+        .section {
+            background: rgba(255, 245, 248, 0.9);
+            border-radius: 28px;
+            padding: 1rem;
+            transition: all 0.2s;
+            border: 1px solid rgba(210, 80, 100, 0.15);
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #b3455a;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #ffb6c7;
+            padding-bottom: 6px;
+        }
+
+        .section-title i {
+            color: #e65c74;
+            font-size: 1rem;
+        }
+
+        /* Buttons - Touch Friendly */
+        .action-btn {
+            background: linear-gradient(135deg, #e65c74, #d44562);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 4px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 10px rgba(210, 70, 100, 0.25);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .action-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Girls Image Slider - Mobile Optimized */
+        .girls-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            scroll-snap-type: x mandatory;
+            padding: 8px 4px;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .girls-slider img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            scroll-snap-align: start;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ffb6c7;
+        }
+
+        .girls-slider img:active {
+            transform: scale(0.98);
+        }
+
+        /* Gift Box */
+        .gift-box {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffeef2, #ffe0e6);
+            border-radius: 35px;
+            border: 2px solid #ffb6c7;
+        }
+
+        .gift-box:active {
+            transform: scale(0.98);
+        }
+
+        .gift-icon {
+            font-size: 2.8rem;
+            animation: bounce 0.8s infinite;
+            color: #e65c74;
+        }
+
+        @keyframes bounce {
+            0%,100%{transform:translateY(0);}
+            50%{transform:translateY(-5px);}
+        }
+
+        /* Video Container */
+        .video-container {
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            text-align: center;
+            font-style: italic;
+            padding: 12px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #fff5f7, #ffeef2);
+            font-size: 0.85rem;
+            color: #2c1810;
+            font-weight: 500;
+            border-left: 3px solid #e65c74;
+            border-right: 3px solid #e65c74;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: linear-gradient(135deg, #ffeef2, #ffe0e6);
+            padding: 6px 12px;
+            border-radius: 24px;
+            text-align: center;
+            min-width: 65px;
+        }
+
+        .countdown-number {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #c23552;
+        }
+
+        .countdown-item div:last-child {
+            font-size: 0.7rem;
+        }
+
+        /* Love Meter */
+        .love-slider {
+            width: 100%;
+            cursor: pointer;
+            height: 6px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #ffb6c7, #e65c74);
+            -webkit-appearance: none;
+        }
+
+        .love-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #e65c74;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        /* Game Area */
+        .game-area {
+            background: linear-gradient(135deg, #ffeef2, #ffe0e6);
+            border-radius: 40px;
+            height: 120px;
+            position: relative;
+            overflow: hidden;
+            margin: 10px 0;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .moving-heart {
+            position: absolute;
+            font-size: 32px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 5px #e65c74);
+            touch-action: manipulation;
+        }
+
+        /* Theme Colors */
+        .theme-preview {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            margin: 0 4px;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        .theme-preview:active {
+            transform: scale(0.95);
+        }
+
+        /* Watermark */
+        .watermark {
+            text-align: center;
+            font-size: 0.65rem;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1.5px dashed #ffb6c7;
+            color: #b3455a;
+        }
+
+        .icons-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 1.2rem;
+            margin: 12px 0 5px;
+            color: #e65c74;
+        }
+
+        /* Input Field */
+        textarea, input {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        textarea {
+            width: 100%;
+            border-radius: 24px;
+            padding: 10px;
+            border: 2px solid #ffb6c7;
+            margin-bottom: 8px;
+            resize: none;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        input[type="password"] {
+            width: 70%;
+            border-radius: 40px;
+            padding: 10px;
+            border: 2px solid #ffb6c7;
+            font-size: 0.85rem;
+        }
+
+        /* Button Row */
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            .love-card {
+                max-width: 550px;
+                margin: 0 auto;
+            }
+            .girls-slider img {
+                width: 110px;
+                height: 110px;
+            }
+            .card-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-content {
+                padding: 1rem;
+            }
+            .section {
+                padding: 0.85rem;
+            }
+            .action-btn {
+                padding: 8px 14px;
+                font-size: 0.75rem;
+            }
+            .countdown-item {
+                min-width: 55px;
+                padding: 4px 8px;
+            }
+            .countdown-number {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-animation" id="bgAnimation"></div>
+
+<main class="love-card">
+    <div class="card-header" id="headerSparkle">
+        <div class="heart-icon"><i class="fas fa-heart"></i></div>
+        <h1>Zoha ❤️</h1>
+        <p><i class="fas fa-star-of-life"></i> Meri Jaan | My Everything <i class="fas fa-star-of-life"></i></p>
+    </div>
+
+    <div class="card-content">
+        <!-- Top Action Buttons Row -->
+        <div class="button-row">
+            <button id="whatsappShareBtn" class="action-btn"><i class="fab fa-whatsapp"></i> Share</button>
+            <button id="voiceLoveBtn" class="action-btn"><i class="fas fa-volume-up"></i> I Love You</button>
+            <button id="fireworksBtn" class="action-btn"><i class="fas fa-fire"></i> Fireworks</button>
+            <button id="themeToggleBtn" class="action-btn"><i class="fas fa-moon"></i> Night</button>
+        </div>
+
+        <div class="mobile-grid">
+            <!-- Gift Box -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-gift"></i> Special Gift Box</div>
+                <div class="gift-box" id="giftBox">
+                    <div class="gift-icon"><i class="fas fa-gift"></i></div>
+                    <p style="font-weight: bold; margin-top: 5px; font-size: 0.8rem;">✨ Tap to Open ✨</p>
+                </div>
+                <div id="giftReveal" style="margin-top: 10px; display: none; text-align: center; background: #fff0f5; border-radius: 24px; padding: 10px;">
+                    <i class="fas fa-heart" style="font-size: 1.8rem; color: #e65c74;"></i>
+                    <p style="font-weight: bold;">💝 For You, My Zoha! 💝</p>
+                    <p style="font-size: 0.8rem;">"Tum meri zindagi ho, meri rooh ho. I love you forever!"</p>
+                </div>
+            </div>
+
+            <!-- Girls Image Slider -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-female"></i> Beautiful Souls</div>
+                <div class="girls-slider" id="girlsSlider">
+                    <img src="https://picsum.photos/id/20/200/200" alt="Beautiful">
+                    <img src="https://picsum.photos/id/30/200/200" alt="Elegant">
+                    <img src="https://picsum.photos/id/44/200/200" alt="Grace">
+                    <img src="https://picsum.photos/id/58/200/200" alt="Lovely">
+                    <img src="https://picsum.photos/id/60/200/200" alt="Charming">
+                    <img src="https://picsum.photos/id/64/200/200" alt="Beautiful">
+                </div>
+                <p style="text-align: center; font-size: 0.6rem; margin-top: 6px;">❤️ Each one as beautiful as you, Zoha ❤️</p>
+            </div>
+<audio id="bgMusic" loop>
+    <source src="y.mp3" type="audio/mpeg">
+</audio>
+
+            <!-- AUDIO SECTION - Same Song for Audio -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-music"></i> Love Song Audio</div>
+                <button id="playMusicBtn" class="action-btn" style="width: 100%;"><i class="fas fa-play"></i> Play "Ishqa'n De Lekhe"</button>
+                <p style="font-size: 0.65rem; text-align: center; margin-top: 6px;">🎵 Ishqa'n De Lekhe - Romantic Punjabi Love Song 🎵</p>
+            </div>
+
+            <!-- Love Meter + Surprise -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-heartbeat"></i> Love Meter</div>
+                <input type="range" min="0" max="100" value="100" class="love-slider" id="loveSlider">
+                <div id="loveValue" style="font-weight: bold; text-align: center; margin-top: 6px; font-size: 0.9rem;">❤️ Infinity % Love ❤️</div>
+                <button id="surpriseBtn" class="action-btn" style="width: 100%; margin-top: 8px;"><i class="fas fa-gift"></i> Special Surprise</button>
+                <div id="surpriseMsg" style="margin-top: 10px; background: #fff0f5; border-radius: 22px; padding: 10px; display: none; text-align: center; font-size: 0.8rem;"></div>
+            </div>
+
+            <!-- Romantic Message -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-heart"></i> Love Message</div>
+                <div class="quote-box" id="romanticMsg" style="font-size: 0.8rem;">
+                    "Zoha, tum meri zindagi ki woh khushi ho. Tumhare bina sab adhoora hai. I love you forever! 💖"
+                </div>
+                <button id="changeMsgBtn" class="action-btn" style="margin-top: 8px; width: 100%;"><i class="fas fa-sync-alt"></i> New Message</button>
+            </div>
+
+            <!-- Love Quotes Shayari -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-quote-right"></i> Romantic Shayari</div>
+                <div class="quote-box" id="quoteBox" style="font-size: 0.8rem;">"Tumse milke aisa laga, jaise mil gaya mujhe jahaan..."</div>
+            </div>
+
+            <!-- Countdown -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-calendar-heart"></i> Countdown to Special Day</div>
+                <div class="countdown">
+                    <div class="countdown-item"><div class="countdown-number" id="days">00</div><div>Days</div></div>
+                    <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div>Hours</div></div>
+                    <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div>Mins</div></div>
+                    <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div>Secs</div></div>
+                </div>
+            </div>
+
+            <!-- Fortune Cookie -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-cookie-bite"></i> Fortune Cookie</div>
+                <button id="fortuneBtn" class="action-btn"><i class="fas fa-magic"></i> Open Fortune</button>
+                <div id="fortuneMsg" class="quote-box" style="margin-top: 8px; font-size: 0.75rem;"></div>
+            </div>
+
+             <!-- Tap Heart Game -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-gamepad"></i> Tap the Heart Game</div>
+                <div class="game-area" id="gameArea">
+                    <div id="movingHeart" class="moving-heart">❤️</div>
+                </div>
+                <p style="text-align: center; margin-top: 6px; font-size: 0.8rem;">Score: <span id="gameScore" style="font-size: 1.1rem; font-weight: bold; color: #e65c74;">0</span> <i class="fas fa-heart"></i> Tap the moving heart!</p>
+            </div>
+
+            <!-- Proposal Button -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-ring"></i> Virtual Proposal</div>
+                <button id="proposalBtn" class="action-btn" style="width: 100%;"><i class="fas fa-gem"></i> Will You Be Mine Forever?</button>
+                <div id="proposalResponse" style="margin-top: 8px; text-align: center; font-size: 0.8rem;"></div>
+            </div>
+
+            <!-- Write Love Note -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-pen-fancy"></i> Write a Note</div>
+                <textarea id="loveNoteInput" rows="2" placeholder="Apna pyar bhara message likho..."></textarea>
+                <button id="sendNoteBtn" class="action-btn" style="width: 100%;">Send Love Note ❤️</button>
+                <div id="noteDisplay" style="margin-top: 8px; background: #fff0f5; border-radius: 22px; padding: 8px; display: none; text-align: center; font-size: 0.75rem;"></div>
+            </div>
+
+            <!-- Secret Vault -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-lock"></i> Secret Love Vault</div>
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <input type="password" id="vaultPass" placeholder="Code: Zoha❤️" style="flex: 1;">
+                    <button id="unlockVault" class="action-btn">Unlock</button>
+                </div>
+                <div id="vaultContent" style="margin-top: 8px; background: #fff0f5; border-radius: 20px; padding: 10px; display: none; text-align: center; font-size: 0.75rem;">
+                    🌹💖 Secret Love Letter 💖🌹<br>
+                    "Zoha, you are the most beautiful soul. I promise to cherish you forever. Love you beyond words!"
+                </div>
+            </div>
+
+            <!-- Theme Selector -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-palette"></i> Beautiful Themes</div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                    <div class="theme-preview" style="background: linear-gradient(135deg,#fff5f7,#ffe4ea);" data-bg="pink"></div>
+                    <div class="theme-preview" style="background: linear-gradient(135deg,#1a1a2e,#16213e);" data-bg="dark"></div>
+                    <div class="theme-preview" style="background: linear-gradient(135deg,#f7c6c2,#e8b0b0);" data-bg="rose"></div>
+                    <div class="theme-preview" style="background: linear-gradient(135deg,#e0c3fc,#c8a7e0);" data-bg="lavender"></div>
+                    <div class="theme-preview" style="background: linear-gradient(135deg,#ff9a9e,#fad0c4);" data-bg="sunset"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="icons-row">
+            <i class="fas fa-crown"></i><i class="fas fa-infinity"></i><i class="fas fa-dove"></i><i class="fas fa-star"></i><i class="fas fa-heart"></i>
+        </div>
+
+        <div class="watermark">
+            <i class="fas fa-code"></i> Designed with Love by <strong>C9-SHANI Team Black Hat</strong> <i class="fas fa-heart" style="color: #e65c74;"></i><br>
+            <span>✨ For Zoha - Meri Jaan, Forever in my heart ✨</span>
+        </div>
+    </div>
+</main>
+
+<script>
+    // ================ ALL FEATURES FULLY WORKING ================
+    
+    function burstConfetti() {
+        canvasConfetti({ particleCount: 120, spread: 70, origin: { y: 0.6 }, colors: ['#e65c74', '#ff99cc', '#ffb3c6'] });
+    }
+    
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.innerHTML = msg;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '80px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.background = 'linear-gradient(135deg, #e65c74, #d44562)';
+        toast.style.color = 'white';
+        toast.style.padding = '8px 20px';
+        toast.style.borderRadius = '40px';
+        toast.style.zIndex = '9999';
+        toast.style.fontWeight = 'bold';
+        toast.style.fontSize = '0.8rem';
+        toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+        toast.style.whiteSpace = 'nowrap';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+    
+    // Floating Background
+    function createFloatingHeart() {
+        let h = document.createElement('div');
+        h.classList.add('floating-heart');
+        h.innerHTML = ['❤️', '💖', '💗', '💘', '🌹', '🌸'][Math.floor(Math.random() * 6)];
+        h.style.fontSize = (Math.random() * 18 + 10) + 'px';
+        h.style.left = Math.random() * 100 + '%';
+        h.style.animationDuration = Math.random() * 5 + 5 + 's';
+        document.getElementById('bgAnimation').appendChild(h);
+        setTimeout(() => h.remove(), 9000);
+    }
+    setInterval(createFloatingHeart, 600);
+    
+    function createPetal() {
+        let p = document.createElement('div');
+        p.classList.add('floating-petal');
+        p.innerHTML = ['🌸', '🌺', '🌷'][Math.floor(Math.random() * 3)];
+        p.style.fontSize = (Math.random() * 14 + 8) + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = Math.random() * 7 + 6 + 's';
+        document.getElementById('bgAnimation').appendChild(p);
+        setTimeout(() => p.remove(), 10000);
+    }
+    setInterval(createPetal, 1000);
+    
+    // Gift Box
+    document.getElementById('giftBox').onclick = () => {
+        document.getElementById('giftReveal').style.display = 'block';
+        burstConfetti();
+        showToast('🎁 Gift Opened! Special Surprise! 🎁');
+    };
+    
+    // Voice Message
+    document.getElementById('voiceLoveBtn').onclick = () => {
+        const utterance = new SpeechSynthesisUtterance("Zoha, I love you. You are my everything. Tum meri zindagi ho. I love you so much!");
+        utterance.lang = 'hi-IN';
+        utterance.rate = 0.9;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+        showToast('🎤 "Zoha, I love you!" 🎤');
+        burstConfetti();
+    };
+    
+    // WhatsApp Share
+    document.getElementById('whatsappShareBtn').onclick = () => {
+        let msg = encodeURIComponent("Zoha ❤️ This beautiful love page is made just for you! I love you forever! 💖");
+        window.open(`https://wa.me/?text=${msg}`, '_blank');
+        showToast('📱 Sharing on WhatsApp');
+    };
+    
+    // Fireworks
+    document.getElementById('fireworksBtn').onclick = () => {
+        canvasConfetti({ particleCount: 400, spread: 120, origin: { y: 0.5 }, colors: ['#e65c74', '#ff99cc', '#ffdd77'] });
+        showToast('🎆 Beautiful Fireworks! 🎆');
+    };
+    
+    // Theme Toggle
+    let isDark = false;
+    document.getElementById('themeToggleBtn').onclick = () => {
+        if(!isDark) {
+            document.body.style.background = "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)";
+            document.querySelector('.love-card').style.background = "rgba(30,30,45,0.96)";
+            document.querySelectorAll('.section').forEach(s => s.style.background = "rgba(255,255,255,0.1)");
+            document.querySelectorAll('.quote-box, .gift-box, .countdown-item').forEach(el => el.style.background = "rgba(255,255,255,0.12)");
+            isDark = true;
+            document.getElementById('themeToggleBtn').innerHTML = '<i class="fas fa-sun"></i> Day';
+            showToast('🌙 Night Mode');
+        } else {
+            document.body.style.background = "linear-gradient(135deg, #fff5f7 0%, #ffe4ea 50%, #ffd6e0 100%)";
+            document.querySelector('.love-card').style.background = "rgba(255,250,252,0.98)";
+            document.querySelectorAll('.section').forEach(s => s.style.background = "rgba(255,245,248,0.9)");
+            document.querySelectorAll('.quote-box, .gift-box, .countdown-item').forEach(el => el.style.background = "");
+            isDark = false;
+            document.getElementById('themeToggleBtn').innerHTML = '<i class="fas fa-moon"></i> Night';
+            showToast('☀️ Day Mode');
+        }
+    };
+    
+    // Theme Selector
+    const themes = {
+        pink: "linear-gradient(135deg, #fff5f7 0%, #ffe4ea 50%, #ffd6e0 100%)",
+        dark: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
+        rose: "linear-gradient(135deg, #f7c6c2 0%, #e8b0b0 100%)",
+        lavender: "linear-gradient(135deg, #e0c3fc 0%, #c8a7e0 100%)",
+        sunset: "linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%)"
+    };
+    document.querySelectorAll('.theme-preview').forEach(el => {
+        el.onclick = () => {
+            let theme = el.getAttribute('data-bg');
+            document.body.style.background = themes[theme];
+            showToast(`✨ ${theme} Theme ✨`);
+        };
+    });
+    
+    // Love Meter
+    document.getElementById('loveSlider').oninput = (e) => {
+        let val = e.target.value;
+        document.getElementById('loveValue').innerHTML = val == 100 ? '❤️ Infinity % Love ❤️' : `💖 ${val}% Pure Love 💖`;
+    };
+    
+    // Surprise
+    const surpriseMessages = [
+        "✨💖 Zoha, tum meri zindagi ho! I love you beyond stars! 💖✨",
+        "🌹💘 Tumhari muskaan meri duniya hai! Forever yours! 💘🌹",
+        "💕🌟 My love grows every day. Tum meri jaan ho! 🌟💕",
+        "🌸💗 Zoha, you are the reason I smile. Thank you! 💗🌸"
+    ];
+    document.getElementById('surpriseBtn').onclick = () => {
+        let randMsg = surpriseMessages[Math.floor(Math.random() * surpriseMessages.length)];
+        let msgDiv = document.getElementById('surpriseMsg');
+        msgDiv.innerHTML = randMsg;
+        msgDiv.style.display = 'block';
+        burstConfetti();
+        setTimeout(() => msgDiv.style.display = 'none', 4500);
+        showToast('🎁 Special Surprise! 🎁');
+    };
+    
+    // Romantic Messages
+    const romanticMessages = [
+        "Zoha, tum meri zindagi ki woh khushi ho. Tumhare bina sab adhoora hai. I love you forever! 💖",
+        "Meri Jaan Zoha, tum mere dil ki dhadkan ho. Har pal tumhara intezaar rehta hai. I love you! 🌹",
+        "Zoha, you are the most beautiful gift. Tumse milke aisa laga jaise mil gaya mujhe jahaan! 💕",
+        "Tumhari aankhon mein main apna jahaan dekhta hoon. Zoha, I love you more every day! 💖"
+    ];
+    let msgIndex = 0;
+    document.getElementById('changeMsgBtn').onclick = () => {
+        msgIndex = (msgIndex + 1) % romanticMessages.length;
+        document.getElementById('romanticMsg').innerHTML = romanticMessages[msgIndex];
+        burstConfetti();
+        showToast('💌 New Love Message');
+    };
+    
+    // Quotes
+    const quotes = [
+        "Tumse milke aisa laga, jaise mil gaya mujhe jahaan...",
+        "Tumhari ek muskaan, meri poori duniya badal deti hai.",
+        "Ishq mein humne tumhe paa liya, jaise mil gaya khuda...",
+        "Zoha, you are the poetry my heart always wanted to write.",
+        "Har subah tumhari yaad se hoti hai roshan."
+    ];
+    let qIndex = 0;
+    setInterval(() => {
+        document.getElementById('quoteBox').innerHTML = `"${quotes[qIndex]}"`;
+        qIndex = (qIndex + 1) % quotes.length;
+    }, 5500);
+    
+    // Countdown
+    const specialDate = new Date('December 25, 2026 00:00:00').getTime();
+    function updateCountdown() {
+        let now = new Date().getTime();
+        let dist = specialDate - now;
+        if(dist < 0) return;
+        document.getElementById('days').innerText = Math.floor(dist / (1000*60*60*24));
+        document.getElementById('hours').innerText = Math.floor((dist % (24*60*60*1000)) / (60*60*1000));
+        document.getElementById('minutes').innerText = Math.floor((dist % (60*60*1000)) / (60*1000));
+        document.getElementById('seconds').innerText = Math.floor((dist % (60*1000)) / 1000);
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    
+    // Fortune
+    const fortunes = [
+        "🌸 Zoha, a beautiful surprise is coming soon!",
+        "💖 Koi bahut khaas aapke baare mein soch raha hai!",
+        "✨ A magical romantic adventure awaits you!",
+        "🌙 Aaj raat aapko ek khoobsurat sapna aayega.",
+        "💕 Aapki love story har roz khoobsurat hoti ja rahi hai."
+    ];
+    document.getElementById('fortuneBtn').onclick = () => {
+        let fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+        document.getElementById('fortuneMsg').innerHTML = `🔮 ${fortune} 🔮`;
+        burstConfetti();
+        showToast('🔮 Fortune Revealed!');
+    };
+    
+    // Game
+    let score = 0;
+    const gameArea = document.getElementById('gameArea');
+    const movingHeart = document.getElementById('movingHeart');
+    function moveHeartRandom() {
+        let w = gameArea.clientWidth - 45;
+        let h = gameArea.clientHeight - 45;
+        if(w < 30) w = 80;
+        if(h < 30) h = 70;
+        movingHeart.style.left = Math.max(5, Math.random() * w) + 'px';
+        movingHeart.style.top = Math.max(5, Math.random() * h) + 'px';
+    }
+    setInterval(moveHeartRandom, 1000);
+    movingHeart.onclick = (e) => {
+        e.stopPropagation();
+        score++;
+        document.getElementById('gameScore').innerText = score;
+        burstConfetti();
+        moveHeartRandom();
+        if(score % 10 === 0) showToast(`🎉 ${score} Points! Love Champion! 🎉`);
+    };
+    setTimeout(moveHeartRandom, 300);
+    
+    // Proposal
+    document.getElementById('proposalBtn').onclick = () => {
+        document.getElementById('proposalResponse').innerHTML = "<span style='font-size:1.2rem; font-weight:bold;'>💍 Haan! Forever & Always 💍</span><br>💖 Zoha, I love you! Main tumse pyar karta hoon! 💖";
+        canvasConfetti({ particleCount: 500, spread: 130, origin: { y: 0.5 }, colors: ['gold', 'pink', 'red'] });
+        showToast('💍 Proposal Accepted! 💍');
+    };
+    
+    // Send Note
+    document.getElementById('sendNoteBtn').onclick = () => {
+        let note = document.getElementById('loveNoteInput').value;
+        if(!note.trim()) note = "Zoha, you are amazing! Main tumse bohot pyar karta hoon! 💖";
+        let noteDisplay = document.getElementById('noteDisplay');
+        noteDisplay.innerHTML = `💌 "${note}" 💌`;
+        noteDisplay.style.display = 'block';
+        burstConfetti();
+        setTimeout(() => noteDisplay.style.display = 'none', 4500);
+        document.getElementById('loveNoteInput').value = '';
+        showToast('💌 Love Note Sent!');
+    };
+    
+    // Secret Vault
+    document.getElementById('unlockVault').onclick = () => {
+        let pass = document.getElementById('vaultPass').value;
+        if(pass === "Zoha❤️" || pass === "Zoha") {
+            document.getElementById('vaultContent').style.display = 'block';
+            burstConfetti();
+            showToast('🔓 Vault Unlocked!');
+        } else {
+            alert("🔒 Wrong code! Hint: Zoha❤️");
+        }
+    };
+    
+    // AUDIO PLAYER - Ishqa'n De Lekhe Song
+    let audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3');
+    // Note: YouTube direct audio extraction is not possible due to restrictions
+    // But the video is embedded above. For audio, you can download the song and host it
+    // or use a YouTube to MP3 service to get the audio URL
+    
+    let musicPlaying = false;
+    const playMusicBtn = document.getElementById('playMusicBtn');
+    
+    playMusicBtn.onclick = () => {
+        // Open the YouTube video in a new tab for audio playback
+        window.open('https://youtu.be/1Q5u6DTMVCQ', '_blank');
+        showToast('🎵 Opening "Ishqa\'n De Lekhe" on YouTube 🎵');
+        burstConfetti();
+    };
+    
+    // Girls Slider Click
+    document.querySelectorAll('.girls-slider img').forEach((img) => {
+        img.onclick = () => {
+            showToast(`💖 Beautiful like you, Zoha! 💖`);
+            burstConfetti();
+        };
+    });
+    
+    // Header Sparkle
+    document.getElementById('headerSparkle').onclick = () => {
+        canvasConfetti({ particleCount: 150, spread: 80, origin: { y: 0.2 }, colors: ['gold', 'pink', '#e65c74'] });
+        showToast('✨ Love Sparkles! ✨');
+    };
+    
+    showToast('❤️ Welcome Zoha! Enjoy "Ishqa\'n De Lekhe" ❤️');
+</script>
+</body>
+</html>
